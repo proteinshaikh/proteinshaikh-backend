@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:authdb
+    driver-class-name: org.h2.Driver
+    username: sa
+  jpa:
+    hibernate:
+      ddl-auto: update
+management:
+  endpoints:
+    web:
+      base-path: /actuator          # default
+      exposure:
+        include: health, info       # add more as needed
+
+jwt:
+  secret: VGhpcy1pc19hLXN1cGVyLXNlY3JldC1rZXktY2hhbmdlLW1lIQ==   # base64 32+ bytes
+  exp: 86400000  # 1 day in ms
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: zeeshanshaikhonline@gmail.com
+    password: 123
+    properties:
+      mail.smtp:
+        auth: true
+        starttls.enable: true
