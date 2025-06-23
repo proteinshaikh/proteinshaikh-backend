@@ -14,7 +14,11 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**")
-                        .allowedOrigins("http://localhost:3000")  // your React dev server
+                        .allowedOrigins(
+                                "http://localhost:3000",           // dev
+                                "https://proteinshaikh.com",       // production custom domain
+                                "https://*.netlify.app"            // optional: previews / branch deploys
+                        )
                         .allowedMethods("*")
                         .allowedHeaders("*")
                         .allowCredentials(true);

@@ -19,6 +19,9 @@ public class AuthController {
     private final AuthService auth;
     private final JwtTokenProvider jwt;
 
+    @GetMapping("/")
+    public String index() { return "ProteinShaikh-backend Spring API is running"; }
+
     @PostMapping("/register")
     public void register(@RequestBody @Valid RegisterRequest r) {
         auth.register(r);

@@ -28,6 +28,8 @@ public class SecurityConfig {
                 .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
+                                "/index.html",
                                 "/actuator/health",
                                 "/actuator/info",
                                 "/v3/api-docs/**",
@@ -35,11 +37,6 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/api/auth/**"
                         ).permitAll()
-                        .requestMatchers("/", "/index.html").permitAll()
-
-                        // your existing public auth routes
-                        .requestMatchers("/api/auth/**").permitAll()
-
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
