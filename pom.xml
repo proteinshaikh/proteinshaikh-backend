@@ -13,10 +13,10 @@
 	</parent>
 
 	<groupId>com.protein</groupId>
-	<artifactId>proteinshaikh</artifactId>
+	<artifactId>proteinshaikh-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>proteinshaikh</name>
-	<description>web app for proteinshaikh</description>
+	<name>proteinshaikh-backend</name>
+	<description>Backend for the ProteinShaikh portfolio site</description>
 
 	<properties>
 		<java.version>21</java.version>
